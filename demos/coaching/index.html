@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claire Mercer Coaching — Executive Leadership &amp; Founder Advisory (Concept Demo)</title>
+  <meta name="description" content="Claire Mercer Coaching offers private 90-day executive leadership and founder advisory focused on executive presence, decision velocity, and team alignment. Concept demo by Accrah Digital LLC.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #F7F3EC;
+      --paper: #FCFAF6;
+      --linen: #EFE9DF;
+      --espresso: #1D1815;
+      --espresso-deep: #15110E;
+      --walnut: #5B4F46;
+      --terracotta: #A65332;
+      --terracotta-dark: #8A4326;
+      --line: rgba(29, 24, 21, 0.14);
+      --line-strong: rgba(29, 24, 21, 0.28);
+      --serif: 'Fraunces', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --max: 1160px;
+      --radius: 3px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 116px;
+      background: var(--cream);
+      color: var(--espresso);
+    }
+
+    body {
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--espresso);
+      background: var(--cream);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--terracotta);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(100% - 2.5rem, var(--max));
+      margin-inline: auto;
+    }
+
+    /* Sticky chrome */
+    .sticky-shell {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+
+    .demo-ribbon {
+      background: var(--espresso-deep);
+      color: rgba(247, 243, 236, 0.9);
+      border-bottom: 1px solid rgba(247, 243, 236, 0.12);
+      font-size: 12px;
+      line-height: 1.2;
+    }
+
+    .demo-ribbon-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 38px;
+      padding: 6px 0;
+    }
+
+    .ribbon-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .ribbon-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      color: var(--cream);
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+
+    .ribbon-back:hover { opacity: 0.76; }
+
+    .ribbon-tag {
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(247, 243, 236, 0.56);
+      border-left: 1px solid rgba(247, 243, 236, 0.2);
+      padding-left: 12px;
+      white-space: nowrap;
+    }
+
+    .ribbon-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(166, 83, 50, 0.28);
+      border: 1px solid rgba(247, 243, 236, 0.22);
+      color: var(--cream);
+      font-size: 11.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ribbon-cta:hover {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+    }
+
+    .site-header {
+      background: rgba(247, 243, 236, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 9px;
+      white-space: nowrap;
+    }
+
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+    }
+
+    .brand-role {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--terracotta);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13.5px;
+      color: var(--walnut);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--espresso); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: var(--radius);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--terracotta);
+      color: var(--paper);
+    }
+
+    .btn-primary:hover {
+      background: var(--terracotta-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--espresso);
+      border-color: var(--line-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--espresso);
+      background: rgba(29, 24, 21, 0.04);
+    }
+
+    .btn-sm {
+      padding: 9px 18px;
+      font-size: 13px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .menu-toggle svg { width: 18px; height: 18px; }
+
+    .mobile-menu {
+      display: none;
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      padding: 16px 0 22px;
+    }
+
+    .mobile-menu.open { display: block; }
+
+    .mobile-menu ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 7px 0;
+      font-size: 15px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Type helpers */
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--espresso);
+    }
+
+    /* Hero */
+    .hero {
+      padding: clamp(46px, 6.5vw, 84px) 0 clamp(46px, 6vw, 76px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: clamp(32px, 5vw, 68px);
+      align-items: center;
+    }
+
+    .hero-copy {
+      max-width: 530px;
+    }
+
+    .hero-copy .eyebrow {
+      display: block;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 4.9vw, 4.15rem);
+      line-height: 1.06;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    .hero-lead {
+      font-size: 16.5px;
+      line-height: 1.72;
+      color: var(--walnut);
+      margin-bottom: 30px;
+      max-width: 46ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .hero-note {
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--walnut);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+    }
+
+    .hero-note strong {
+      font-weight: 600;
+      color: var(--espresso);
+    }
+
+    .portrait-wrap {
+      position: relative;
+    }
+
+    .portrait-frame {
+      overflow: hidden;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: var(--linen);
+      aspect-ratio: 5 / 4;
+      box-shadow: 0 24px 60px rgba(29, 24, 21, 0.1);
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .portrait-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--walnut);
+    }
+
+    .portrait-caption em {
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--espresso);
+    }
+
+    /* Editorial thesis band */
+    .thesis {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: clamp(32px, 4.5vw, 48px) 0;
+    }
+
+    .thesis-inner {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 18px 42px;
+      align-items: baseline;
+    }
+
+    .thesis p {
+      font-family: var(--serif);
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      line-height: 1.45;
+      color: var(--espresso);
+      max-width: 58ch;
+    }
+
+    /* Sections */
+    .section {
+      padding: clamp(64px, 8vw, 102px) 0;
+    }
+
+    .section-lined {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 410px);
+      gap: 20px 48px;
+      align-items: end;
+      margin-bottom: clamp(36px, 5vw, 54px);
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 3.6vw, 3.05rem);
+      line-height: 1.1;
+      margin-top: 10px;
+    }
+
+    .section-head p {
+      font-size: 15px;
+      color: var(--walnut);
+    }
+
+    /* 3 Focus areas */
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .focus-card {
+      padding: 34px 30px 30px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .focus-card:first-child { padding-left: 0; }
+    .focus-card:last-child { border-right: none; padding-right: 0; }
+
+    .focus-num {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--terracotta);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .focus-card h3 {
+      font-size: 1.7rem;
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .focus-card p {
+      font-size: 14.5px;
+      color: var(--walnut);
+      line-height: 1.7;
+    }
+
+    .focus-signal {
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--espresso);
+    }
+
+    .focus-signal strong {
+      font-weight: 600;
+      color: var(--terracotta);
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    /* 90-day sprint */
+    .sprint-section {
+      background: var(--linen);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sprint-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: clamp(32px, 5vw, 68px);
+      align-items: start;
+    }
+
+    .sprint-timeline {
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .sprint-row {
+      display: grid;
+      grid-template-columns: 128px 1fr;
+      gap: 20px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sprint-weeks {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      padding-top: 4px;
+    }
+
+    .sprint-row h3 {
+      font-size: 1.45rem;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .sprint-row p {
+      font-size: 14.5px;
+      color: var(--walnut);
+      line-height: 1.65;
+    }
+
+    .sprint-rail {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 30px;
+    }
+
+    .sprint-rail .eyebrow {
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .sprint-rail h3 {
+      font-size: 1.55rem;
+      margin-bottom: 16px;
+    }
+
+    .rail-list {
+      list-style: none;
+      border-top: 1px solid var(--line);
+      margin-bottom: 22px;
+    }
+
+    .rail-list li {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--walnut);
+    }
+
+    .rail-list strong {
+      color: var(--espresso);
+      font-weight: 600;
+    }
+
+    .rail-note {
+      font-size: 12.5px;
+      color: var(--walnut);
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    /* Client reflection */
+    .reflection-box {
+      max-width: 880px;
+      margin-inline: auto;
+      text-align: center;
+      padding: clamp(20px, 3vw, 36px) 0;
+    }
+
+    .reflection-box .eyebrow {
+      display: block;
+      margin-bottom: 22px;
+    }
+
+    .reflection-box blockquote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.5rem, 3vw, 2.3rem);
+      line-height: 1.38;
+      color: var(--espresso);
+      margin-bottom: 28px;
+    }
+
+    .reflection-cite {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line-strong);
+      min-width: 240px;
+    }
+
+    .reflection-cite strong {
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .reflection-cite span {
+      font-size: 13px;
+      color: var(--walnut);
+    }
+
+    /* Discovery call form */
+    .call-section {
+      background: var(--espresso);
+      color: var(--cream);
+    }
+
+    .call-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(36px, 6vw, 72px);
+      align-items: start;
+    }
+
+    .call-copy .eyebrow {
+      color: #E29A7C;
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .call-copy h2 {
+      color: var(--cream);
+      font-size: clamp(2rem, 3.6vw, 3.1rem);
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+
+    .call-copy > p {
+      color: rgba(247, 243, 236, 0.78);
+      max-width: 44ch;
+      margin-bottom: 28px;
+    }
+
+    .expect-list {
+      list-style: none;
+      border-top: 1px solid rgba(247, 243, 236, 0.16);
+    }
+
+    .expect-list li {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(247, 243, 236, 0.14);
+      font-size: 14px;
+      color: rgba(247, 243, 236, 0.88);
+      display: flex;
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .expect-list span {
+      font-family: var(--serif);
+      font-style: italic;
+      color: #E29A7C;
+      flex-shrink: 0;
+      width: 24px;
+    }
+
+    .call-card {
+      background: var(--paper);
+      color: var(--espresso);
+      padding: clamp(28px, 4vw, 42px);
+      border-radius: 4px;
+    }
+
+    .call-card h3 {
+      font-size: 1.75rem;
+      margin-bottom: 6px;
+    }
+
+    .form-sub {
+      font-size: 13.5px;
+      color: var(--walnut);
+      margin-bottom: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-full { grid-column: 1 / -1; }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--espresso);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line-strong);
+      background: #FFFFFF;
+      font-size: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(166, 83, 50, 0.16);
+    }
+
+    .form-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .form-hint {
+      font-size: 12px;
+      color: var(--walnut);
+    }
+
+    .form-status {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(166, 83, 50, 0.38);
+      background: rgba(166, 83, 50, 0.1);
+      color: var(--espresso);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .form-status.show { display: block; }
+
+    /* Footer */
+    .site-footer {
+      background: var(--espresso-deep);
+      color: rgba(247, 243, 236, 0.72);
+      border-top: 1px solid rgba(247, 243, 236, 0.12);
+      padding: 44px 0 34px;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: start;
+      justify-content: space-between;
+      gap: 28px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid rgba(247, 243, 236, 0.12);
+    }
+
+    .footer-brand .brand-name { color: var(--cream); }
+
+    .footer-brand p {
+      margin-top: 10px;
+      font-size: 13.5px;
+      max-width: 36ch;
+      color: rgba(247, 243, 236, 0.62);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 13.5px;
+    }
+
+    .footer-links a:hover { color: var(--cream); }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding-top: 22px;
+      font-size: 12.5px;
+      color: rgba(247, 243, 236, 0.56);
+    }
+
+    .footer-bottom a {
+      color: #E8B098;
+      border-bottom: 1px solid rgba(232, 176, 152, 0.45);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 120;
+      max-width: 360px;
+      padding: 14px 18px;
+      border-radius: 4px;
+      background: var(--espresso-deep);
+      color: var(--cream);
+      border: 1px solid rgba(226, 154, 124, 0.4);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34);
+      font-size: 13.5px;
+      line-height: 1.45;
+      transform: translateY(120%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .toast strong {
+      display: block;
+      font-weight: 600;
+      color: #E8B098;
+      margin-bottom: 2px;
+    }
+
+    /* Reveal */
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .js-ready .reveal { opacity: 0; transform: translateY(16px); }
+    .js-ready .reveal.in-view { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js-ready .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .hero-grid,
+      .thesis-inner,
+      .section-head,
+      .sprint-layout,
+      .call-grid {
+        grid-template-columns: 1fr;
+      }
+      .focus-grid {
+        grid-template-columns: 1fr;
+      }
+      .focus-card {
+        padding: 26px 0;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+      .focus-card:last-child { border-bottom: none; }
+    }
+
+    @media (max-width: 680px) {
+      .container { width: min(100% - 1.5rem, var(--max)); }
+      .ribbon-tag { display: none; }
+      .ribbon-cta { padding: 5px 10px; font-size: 11px; }
+      .nav-actions .btn-primary { display: none; }
+      .hero-actions .btn { width: 100%; }
+      .sprint-row,
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .toast { left: 16px; right: 16px; bottom: 16px; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sticky-shell">
+    <div class="demo-ribbon" role="region" aria-label="Portfolio demo navigation">
+      <div class="container demo-ribbon-inner">
+        <div class="ribbon-left">
+          <a class="ribbon-back" href="../../index.html">← Back to Accrah Digital LLC</a>
+          <span class="ribbon-tag">Concept Demo</span>
+        </div>
+        <a class="ribbon-cta" href="../../index.html#contact">Want a page like this? $99 in 48h</a>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a class="brand" href="#top" aria-label="Claire Mercer Coaching home">
+          <span class="brand-name">Claire Mercer</span>
+          <span class="brand-role">Advisory</span>
+        </a>
+
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="#focus">Focus Areas</a></li>
+            <li><a href="#sprint">90-Day Sprint</a></li>
+            <li><a href="#reflection">Client Reflection</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="btn btn-primary btn-sm" href="#call">Discovery Call</a>
+          <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <div class="container">
+          <ul>
+            <li><a href="#focus">Focus Areas</a></li>
+            <li><a href="#sprint">90-Day Sprint</a></li>
+            <li><a href="#reflection">Client Reflection</a></li>
+          </ul>
+          <a class="btn btn-primary" style="width:100%;" href="#call">Request Discovery Call</a>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Executive Leadership &amp; Founder Advisory · Concept Demo</span>
+          <h1>Clear judgment when the stakes stop being <em>theoretical</em>.</h1>
+          <p class="hero-lead">Private 1:1 advisory for founders, COOs, and senior leaders moving from high-output contributor to calm, decisive company builder—without generic playbooks.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#call">Request a discovery call</a>
+            <a class="btn btn-outline" href="#sprint">See the 90-day sprint</a>
+          </div>
+          <div class="hero-note">
+            <span><strong>Cohort capacity:</strong> 2 private seats (Sample)</span>
+            <span><strong>Format:</strong> Remote &amp; London / NYC quarterly</span>
+          </div>
+        </div>
+
+        <figure class="portrait-wrap">
+          <div class="portrait-frame">
+            <img src="../../assets/img/coaching-hero.jpg" alt="Claire Mercer speaking calmly at a walnut desk beside tall daylight windows and warm wood bookshelves" width="1344" height="756">
+          </div>
+          <figcaption class="portrait-caption">
+            <span><em>Claire Mercer</em> — Principal Advisor (Concept Persona)</span>
+            <span>Confidential 1:1 Practice</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="thesis" aria-label="Advisory philosophy">
+      <div class="container thesis-inner reveal">
+        <span class="eyebrow">The Premise</span>
+        <p>Most executive bottlenecks are not information problems. They are unspoken trade-offs waiting for a quiet room, an honest mirror, and a firm decision date.</p>
+      </div>
+    </section>
+
+    <section class="section section-lined" id="focus">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Core Focus Areas</span>
+            <h2>Three disciplines where leadership leverage compounds fastest.</h2>
+          </div>
+          <p>Each engagement centers on the actual board meetings, hiring calls, and cross-functional tensions sitting on your calendar right now.</p>
+        </div>
+
+        <div class="focus-grid reveal">
+          <article class="focus-card">
+            <div>
+              <span class="focus-num">i.</span>
+              <h3>Executive Presence</h3>
+              <p>Walk into investor updates, tough town halls, and board reviews grounded and concise—commanding trust without adopting a rehearsed persona that drains your week.</p>
+            </div>
+            <div class="focus-signal">
+              <strong>Common Trigger</strong>
+              Post-Series A/B step-up, first board cycle, or leading peers who used to be equals.
+            </div>
+          </article>
+
+          <article class="focus-card">
+            <div>
+              <span class="focus-num">ii.</span>
+              <h3>Decision Velocity</h3>
+              <p>Separate irreversible bets from low-cost experiments so your leadership team stops circling the same memo and starts shipping crisp, owned commitments.</p>
+            </div>
+            <div class="focus-signal">
+              <strong>Common Trigger</strong>
+              Founder bottleneck, stalled roadmap calls, or delayed senior-role changes.
+            </div>
+          </article>
+
+          <article class="focus-card">
+            <div>
+              <span class="focus-num">iii.</span>
+              <h3>Team Alignment</h3>
+              <p>Replace polite consensus with clear decision rights, direct feedback norms, and a weekly executive cadence where real problems surface before they compound.</p>
+            </div>
+            <div class="focus-signal">
+              <strong>Common Trigger</strong>
+              New VP layer, friction between product &amp; revenue, or post-growth communication drift.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sprint-section" id="sprint">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">1:1 Program Cadence</span>
+            <h2>A focused 90-day sprint built around your real operating calendar.</h2>
+          </div>
+          <p>No sprawling 12-month retainers before you feel momentum. Ninety days gives enough runway to shift habits under live pressure and measure what changed.</p>
+        </div>
+
+        <div class="sprint-layout">
+          <div class="sprint-timeline reveal">
+            <div class="sprint-row">
+              <div class="sprint-weeks">Weeks 01–02</div>
+              <div>
+                <h3>Diagnostic &amp; Priority Reset</h3>
+                <p>Deep intake interview, calendar &amp; energy audit, and optional confidential conversations with two close stakeholders to surface your highest-leverage tension.</p>
+              </div>
+            </div>
+            <div class="sprint-row">
+              <div class="sprint-weeks">Weeks 03–06</div>
+              <div>
+                <h3>Live Decision &amp; Room Practice</h3>
+                <p>Bi-weekly 75-minute working sessions tied directly to upcoming board decks, tough feedback conversations, and org design trade-offs—rehearsed until sharp.</p>
+              </div>
+            </div>
+            <div class="sprint-row">
+              <div class="sprint-weeks">Weeks 07–10</div>
+              <div>
+                <h3>Operating Rhythm Installation</h3>
+                <p>Translate personal shifts into team-wide habits: tighter executive meeting agendas, explicit ownership agreements, and cleaner delegation loops.</p>
+              </div>
+            </div>
+            <div class="sprint-row">
+              <div class="sprint-weeks">Weeks 11–12</div>
+              <div>
+                <h3>Consolidation &amp; Next Horizon</h3>
+                <p>Review measurable progress, document your personal operating manual, and choose whether to conclude cleanly or step into light quarterly advisory.</p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="sprint-rail reveal">
+            <span class="eyebrow">What’s Included</span>
+            <h3>Private Sprint Terms</h3>
+            <ul class="rail-list">
+              <li><strong>6 × 75-min</strong> private 1:1 sessions</li>
+              <li><strong>Async access</strong> via voice note or email between calls</li>
+              <li><strong>Live review</strong> of 2 key board, hiring, or all-hands memos</li>
+              <li><strong>Sample fee:</strong> $7,500 / 90 days (invoice or company L&amp;D)</li>
+            </ul>
+            <p class="rail-note">Figures are illustrative concept demo terms. Only six clients are carried concurrently so every conversation stays prepared and unhurried.</p>
+            <a class="btn btn-primary" style="width:100%;" href="#call">Check upcoming seat dates</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-lined" id="reflection">
+      <div class="container">
+        <div class="reflection-box reveal">
+          <span class="eyebrow">Sample Client Reflection · Concept Demo</span>
+          <blockquote>“Within six weeks our Monday exec meeting dropped from three hours of polite updates to forty minutes of real decisions. I walked into our Series B board review calmer than I’ve felt in two years.”</blockquote>
+          <div class="reflection-cite">
+            <strong>Maya Chen</strong>
+            <span>Co-Founder &amp; CEO, B2B Software · Illustrative Testimonial</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section call-section" id="call">
+      <div class="container call-grid">
+        <div class="call-copy reveal">
+          <span class="eyebrow">Start Quietly</span>
+          <h2>Request a confidential 30-minute discovery call.</h2>
+          <p>No slide deck and no high-pressure close. Just a direct conversation about what sits on your plate and whether a 90-day sprint is the right container for it.</p>
+
+          <ul class="expect-list">
+            <li><span>i.</span>We identify the one or two decisions carrying disproportionate weight this quarter.</li>
+            <li><span>ii.</span>I share candidly how I would approach them—even if we never work together.</li>
+            <li><span>iii.</span>If there is a clear fit, we agree on a start week within 48 hours.</li>
+          </ul>
+        </div>
+
+        <div class="call-card reveal">
+          <h3>Discovery call inquiry</h3>
+          <p class="form-sub">Interactive demo form — confirmation renders immediately inline.</p>
+
+          <form id="coachForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="c-name">Your name</label>
+                <input id="c-name" name="name" type="text" placeholder="Elena Alvarez" required>
+              </div>
+              <div class="field">
+                <label for="c-email">Work email</label>
+                <input id="c-email" name="email" type="email" placeholder="elena@company.com" required>
+              </div>
+              <div class="field">
+                <label for="c-role">Role / stage</label>
+                <input id="c-role" name="role" type="text" placeholder="Founder / VP Ops · Series A">
+              </div>
+              <div class="field">
+                <label for="c-focus">Primary focus area</label>
+                <select id="c-focus" name="focus">
+                  <option value="Executive Presence">Executive Presence</option>
+                  <option value="Decision Velocity">Decision Velocity</option>
+                  <option value="Team Alignment">Team Alignment</option>
+                  <option value="90-Day Sprint (General)">90-Day Sprint (General)</option>
+                </select>
+              </div>
+              <div class="field field-full">
+                <label for="c-context">What prompted you to reach out now?</label>
+                <textarea id="c-context" name="context" placeholder="A sentence or two on the shift, board cycle, or leadership challenge ahead..."></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Request discovery call</button>
+              <span class="form-hint">Direct reply within 1 business day (sample).</span>
+            </div>
+
+            <div class="form-status" id="coachStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-name">Claire Mercer</span>
+            <span class="brand-role" style="color:#E8B098;">Advisory</span>
+          </div>
+          <p>Private executive leadership and founder coaching built around calm judgment, sharper decisions, and aligned teams.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#focus">Focus Areas</a>
+          <a href="#sprint">90-Day Sprint</a>
+          <a href="#reflection">Reflection</a>
+          <a href="#call">Discovery Call</a>
+          <a href="../../index.html">Back to Portfolio</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span><strong>Concept Demo:</strong> Fictional advisory practice, sample program fee, and illustrative client reflection ready to customize for your brand.</span>
+        <span>Built by <a href="../../index.html#contact">Accrah Digital LLC</a> · $99 in 48h</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <strong id="toastTitle">Inquiry noted (Demo)</strong>
+    <span id="toastBody"></span>
+  </div>
+
+  <script>
+    (function () {
+      document.documentElement.classList.add('js-ready');
+
+      var menuToggle = document.getElementById('menuToggle');
+      var mobileMenu = document.getElementById('mobileMenu');
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', function () {
+          var open = mobileMenu.classList.toggle('open');
+          menuToggle.setAttribute('aria-expanded', String(open));
+        });
+        mobileMenu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      var toast = document.getElementById('toast');
+      var toastTitle = document.getElementById('toastTitle');
+      var toastBody = document.getElementById('toastBody');
+      var timer;
+
+      function showToast(title, body) {
+        toastTitle.textContent = title;
+        toastBody.textContent = body;
+        toast.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.classList.remove('show'); }, 4800);
+      }
+
+      var form = document.getElementById('coachForm');
+      var status = document.getElementById('coachStatus');
+      if (form && status) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = form.name.value.trim();
+          var email = form.email.value.trim();
+          var focus = form.focus.value;
+
+          if (!name || !email) {
+            status.textContent = 'Please add your name and work email to preview the discovery call confirmation.';
+            status.classList.add('show');
+            showToast('Missing details', 'Enter your name and email to submit.');
+            return;
+          }
+
+          status.textContent = 'Thank you, ' + name + '. Your demo discovery call inquiry focused on ' + focus + ' has been logged. On a live site, a calendar link is sent immediately to ' + email + '.';
+          status.classList.add('show');
+          showToast('Discovery call preview sent', focus + ' · Reply within 1 day (Demo)');
+          form.reset();
+        });
+      }
+
+      var reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach(function (el) { obs.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('in-view'); });
+      }
+    })();
+  </script>
+</body>
+</html>

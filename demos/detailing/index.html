@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Auto Detail — Ceramic Coating &amp; Interior Studio (Concept Demo)</title>
+  <meta name="description" content="Apex Auto Detail is a high-ticket ceramic coating, paint correction, and leather interior restoration studio. Concept demo built by Accrah Digital LLC.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #111110;
+      --bg-deep: #0B0B0A;
+      --slate: #191917;
+      --slate-hi: #21211E;
+      --bone: #F4F1EC;
+      --muted: #A6A197;
+      --orange: #FF5A14;
+      --orange-hi: #FF6F33;
+      --line: rgba(244, 241, 236, 0.12);
+      --line-strong: rgba(244, 241, 236, 0.24);
+      --display: 'Space Grotesk', sans-serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'IBM Plex Mono', monospace;
+      --max: 1200px;
+      --radius: 3px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 112px;
+      background: var(--bg);
+      color: var(--bone);
+    }
+
+    body {
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--bone);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--orange);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(100% - 2.5rem, var(--max));
+      margin-inline: auto;
+    }
+
+    /* Sticky chrome */
+    .sticky-shell {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+
+    .demo-ribbon {
+      background: var(--bg-deep);
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+      color: rgba(244, 241, 236, 0.88);
+    }
+
+    .demo-ribbon-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 38px;
+      padding: 6px 0;
+    }
+
+    .ribbon-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .ribbon-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    .ribbon-back:hover {
+      color: var(--orange);
+    }
+
+    .ribbon-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-left: 1px solid var(--line-strong);
+      padding-left: 12px;
+      white-space: nowrap;
+    }
+
+    .ribbon-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 90, 20, 0.45);
+      background: rgba(255, 90, 20, 0.14);
+      color: var(--bone);
+      font-size: 11.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ribbon-cta:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #111110;
+    }
+
+    .site-header {
+      background: rgba(17, 17, 16, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: 66px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-name span {
+      color: var(--orange);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--bone);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #111110;
+    }
+
+    .btn-primary:hover {
+      background: var(--orange-hi);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: rgba(17, 17, 16, 0.45);
+      color: var(--bone);
+      border-color: var(--line-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--bone);
+      background: rgba(244, 241, 236, 0.06);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 11.5px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .menu-toggle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .mobile-menu {
+      display: none;
+      background: var(--slate);
+      border-top: 1px solid var(--line);
+      padding: 14px 0 20px;
+    }
+
+    .mobile-menu.open { display: block; }
+
+    .mobile-menu ul {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 9px 0;
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Typography */
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--display);
+      letter-spacing: -0.025em;
+      color: var(--bone);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: clamp(560px, 76vh, 760px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      background: var(--bg-deep);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% 52%;
+      filter: contrast(1.04) brightness(0.76);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(17, 17, 16, 0.94) 0%, rgba(17, 17, 16, 0.78) 42%, rgba(17, 17, 16, 0.24) 76%, rgba(17, 17, 16, 0.5) 100%),
+        linear-gradient(180deg, rgba(17, 17, 16, 0.4) 0%, rgba(17, 17, 16, 0.08) 55%, rgba(17, 17, 16, 0.92) 100%);
+    }
+
+    .hero-body {
+      position: relative;
+      z-index: 1;
+      padding: clamp(56px, 8vw, 96px) 0 clamp(36px, 5vw, 56px);
+      margin-block: auto;
+    }
+
+    .hero-copy {
+      max-width: 600px;
+    }
+
+    .hero-copy .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .hero-copy .eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      background: var(--orange);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5.6vw, 4.75rem);
+      font-weight: 700;
+      line-height: 0.99;
+      margin-bottom: 22px;
+    }
+
+    .hero-lead {
+      font-size: 16.5px;
+      line-height: 1.65;
+      color: rgba(244, 241, 236, 0.8);
+      max-width: 48ch;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-specs {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--line);
+      background: rgba(17, 17, 16, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .spec-item {
+      padding: 20px 22px;
+      border-right: 1px solid var(--line);
+    }
+
+    .spec-item:first-child { padding-left: 0; }
+    .spec-item:last-child { border-right: none; padding-right: 0; }
+
+    .spec-val {
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--bone);
+      margin-bottom: 3px;
+    }
+
+    .spec-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    .section {
+      padding: clamp(64px, 8vw, 100px) 0;
+    }
+
+    .section-lined {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+      gap: 20px 48px;
+      align-items: end;
+      margin-bottom: clamp(36px, 5vw, 54px);
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
+      font-weight: 600;
+      line-height: 1.05;
+      margin-top: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    /* Packages */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .pkg-card {
+      background: var(--slate);
+      border: 1px solid var(--line);
+      border-top: 2px solid var(--line-strong);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 26px;
+      transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+    }
+
+    .pkg-card:hover {
+      background: var(--slate-hi);
+      border-color: var(--line-strong);
+      transform: translateY(-2px);
+    }
+
+    .pkg-card.featured {
+      border-top-color: var(--orange);
+      background: linear-gradient(180deg, rgba(255, 90, 20, 0.08) 0%, var(--slate) 38%);
+    }
+
+    .pkg-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .pkg-badge {
+      color: var(--orange);
+    }
+
+    .pkg-card h3 {
+      font-size: 1.65rem;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .pkg-price {
+      font-family: var(--mono);
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--bone);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+
+    .pkg-price small {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .pkg-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 14px 0 20px;
+      line-height: 1.6;
+    }
+
+    .pkg-list {
+      list-style: none;
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+      display: grid;
+      gap: 9px;
+      font-size: 13.5px;
+      color: rgba(244, 241, 236, 0.88);
+    }
+
+    .pkg-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .pkg-list li::before {
+      content: '—';
+      color: var(--orange);
+      font-family: var(--mono);
+      flex-shrink: 0;
+    }
+
+    .pkg-thumb {
+      margin: 16px 0 2px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      aspect-ratio: 16 / 10;
+    }
+
+    .pkg-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 18% 58%;
+      transition: transform 0.5s ease;
+    }
+
+    .pkg-card:hover .pkg-thumb img {
+      transform: scale(1.03);
+    }
+
+    /* Comparison table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--slate);
+    }
+
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 13.5px;
+    }
+
+    .price-table th,
+    .price-table td {
+      padding: 15px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-table thead th {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: rgba(11, 11, 10, 0.45);
+    }
+
+    .price-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .price-table td:first-child {
+      font-weight: 500;
+      color: var(--bone);
+    }
+
+    .price-table td.num {
+      font-family: var(--mono);
+      color: rgba(244, 241, 236, 0.9);
+    }
+
+    .table-note {
+      margin-top: 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Interior craft spotlight */
+    .spotlight {
+      background: var(--slate);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(32px, 5vw, 68px);
+      align-items: center;
+    }
+
+    .spotlight-media {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg-deep);
+    }
+
+    .spotlight-media img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: 82% 45%;
+    }
+
+    .spotlight-copy h2 {
+      font-size: clamp(1.95rem, 3.4vw, 2.85rem);
+      line-height: 1.08;
+      margin: 12px 0 18px;
+    }
+
+    .spotlight-copy p {
+      color: var(--muted);
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+
+    .process-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .process-step {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      gap: 16px;
+      align-items: baseline;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .step-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--orange);
+    }
+
+    .step-title strong {
+      display: block;
+      font-weight: 600;
+      color: var(--bone);
+      margin-bottom: 2px;
+    }
+
+    .step-title span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .step-time {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Quote section */
+    .quote-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: clamp(32px, 5vw, 68px);
+      align-items: start;
+    }
+
+    .estimate-panel {
+      margin-top: 28px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--orange);
+      border-radius: var(--radius);
+      background: var(--slate);
+    }
+
+    .estimate-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .estimate-value {
+      font-family: var(--display);
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      font-weight: 700;
+      color: var(--bone);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+    }
+
+    .estimate-meta {
+      margin-top: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--orange);
+    }
+
+    .estimate-disclaimer {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .quote-card {
+      background: var(--slate);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(26px, 4vw, 40px);
+    }
+
+    .quote-card h3 {
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+    }
+
+    .quote-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-full { grid-column: 1 / -1; }
+
+    .field label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--bone);
+      font-size: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(255, 90, 20, 0.16);
+    }
+
+    .form-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .form-hint {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .form-status {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 90, 20, 0.45);
+      background: rgba(255, 90, 20, 0.1);
+      color: var(--bone);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .form-status.show { display: block; }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-deep);
+      border-top: 1px solid var(--line);
+      padding: 44px 0 32px;
+      color: var(--muted);
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: start;
+      justify-content: space-between;
+      gap: 28px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .footer-brand p {
+      margin-top: 10px;
+      font-size: 13.5px;
+      max-width: 36ch;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .footer-links a:hover { color: var(--bone); }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding-top: 22px;
+      font-size: 12.5px;
+    }
+
+    .footer-bottom a {
+      color: var(--bone);
+      border-bottom: 1px solid rgba(255, 90, 20, 0.6);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 120;
+      max-width: 360px;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      background: var(--slate-hi);
+      border: 1px solid rgba(255, 90, 20, 0.5);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.5);
+      font-size: 13.5px;
+      color: var(--bone);
+      transform: translateY(120%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .toast strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 3px;
+    }
+
+    /* Reveal */
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .js-ready .reveal { opacity: 0; transform: translateY(16px); }
+    .js-ready .reveal.in-view { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js-ready .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .packages-grid,
+      .spotlight-grid,
+      .quote-grid,
+      .section-head {
+        grid-template-columns: 1fr;
+      }
+      .specs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .spec-item {
+        padding: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      .spec-item:nth-child(odd) { padding-left: 0; }
+      .spec-item:nth-child(even) { border-right: none; padding-right: 0; }
+      .spec-item:nth-last-child(-n+2) { border-bottom: none; }
+    }
+
+    @media (max-width: 680px) {
+      .container { width: min(100% - 1.5rem, var(--max)); }
+      .ribbon-tag { display: none; }
+      .ribbon-cta { padding: 5px 10px; font-size: 11px; }
+      .nav-actions .btn-primary { display: none; }
+      .hero-actions .btn { width: 100%; }
+      .form-grid { grid-template-columns: 1fr; }
+      .process-step { grid-template-columns: 36px 1fr; }
+      .step-time { grid-column: 2; }
+      .toast { left: 16px; right: 16px; bottom: 16px; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sticky-shell">
+    <div class="demo-ribbon" role="region" aria-label="Portfolio demo navigation">
+      <div class="container demo-ribbon-inner">
+        <div class="ribbon-left">
+          <a class="ribbon-back" href="../../index.html">← Back to Accrah Digital LLC</a>
+          <span class="ribbon-tag">Concept Demo</span>
+        </div>
+        <a class="ribbon-cta" href="../../index.html#contact">Want a page like this? $99 in 48h</a>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a class="brand" href="#top" aria-label="Apex Auto Detail home">
+          <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M4 22L14 5L24 22H19.4L14 12.6L8.6 22H4Z" fill="#F4F1EC"/>
+            <path d="M11 22L14 16.5L17 22H11Z" fill="#FF5A14"/>
+          </svg>
+          <span class="brand-name">APEX <span>DETAIL</span></span>
+        </a>
+
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="#packages">Packages</a></li>
+            <li><a href="#interior">Interior &amp; Process</a></li>
+            <li><a href="#quote">Instant Quote</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="btn btn-primary btn-sm" href="#quote">Get Quote</a>
+          <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <div class="container">
+          <ul>
+            <li><a href="#packages">Packages</a></li>
+            <li><a href="#interior">Interior &amp; Process</a></li>
+            <li><a href="#quote">Instant Quote</a></li>
+          </ul>
+          <a class="btn btn-primary" style="width:100%;" href="#quote">Build Instant Quote</a>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="../../assets/img/detailing-hero.jpg" alt="Dark metallic luxury SUV parked under linear LED lighting inside the Apex Auto Detail concrete studio bay" width="1344" height="756">
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-body">
+        <div class="hero-copy">
+          <span class="eyebrow">Ceramic Coating &amp; Interior Studio · Concept Demo</span>
+          <h1>Factory gloss is the baseline. We finish past it.</h1>
+          <p class="hero-lead">Climate-controlled paint correction, multi-layer 9H ceramic protection, and matte-finish leather restoration—two vehicles per day, zero tunnel washes.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#quote">Build instant quote</a>
+            <a class="btn btn-outline" href="#packages">Compare 3 packages</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-specs">
+        <div class="container specs-grid">
+          <div class="spec-item">
+            <div class="spec-val">5-YEAR</div>
+            <div class="spec-label">Ceramic warranty tier (sample)</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val">2 BAYS</div>
+            <div class="spec-label">Private drop-off slots per day</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val">9H SiO₂</div>
+            <div class="spec-label">Hydrophobic UV &amp; salt barrier</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val">18 HR</div>
+            <div class="spec-label">Controlled infrared indoor cure</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-lined" id="packages">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Service Tiers</span>
+            <h2>Three clear packages built around how you drive.</h2>
+          </div>
+          <p>Sample studio pricing shown for this concept showcase. Every booking starts with a paint-depth check and a locked written quote before keys change hands.</p>
+        </div>
+
+        <div class="packages-grid reveal">
+          <article class="pkg-card">
+            <div>
+              <div class="pkg-meta">
+                <span>TIER 01</span>
+                <span>1 DAY BAY</span>
+              </div>
+              <h3>Exterior Reset</h3>
+              <div class="pkg-price">$420 <small>from · sedan sample</small></div>
+              <p class="pkg-desc">Ideal for newer daily drivers or pre-sale prep needing true mirror depth without heavy multi-stage sanding.</p>
+              <ul class="pkg-list">
+                <li>pH-neutral snow foam &amp; two-bucket wash</li>
+                <li>Iron fallout &amp; clay bar decontamination</li>
+                <li>Single-stage machine gloss polish</li>
+                <li>Wheel faces, calipers &amp; satin tire dress</li>
+                <li>6-month SiO₂ hydrophobic sealant</li>
+              </ul>
+            </div>
+            <button class="btn btn-outline select-pkg" type="button" data-package="Exterior Reset">Select Exterior Reset</button>
+          </article>
+
+          <article class="pkg-card">
+            <div>
+              <div class="pkg-meta">
+                <span>TIER 02</span>
+                <span>1 DAY BAY</span>
+              </div>
+              <h3>Full Interior &amp; Leather</h3>
+              <div class="pkg-price">$540 <small>from · sedan sample</small></div>
+              <div class="pkg-thumb">
+                <img src="../../assets/img/detailing-interior.jpg" alt="Macro view of restored cognac perforated leather steering wheel and matte black controls" width="1152" height="864">
+              </div>
+              <p class="pkg-desc">Restores factory-matte leather, perforated bolsters, brushed trim, and carpets—never greasy silicone shine.</p>
+              <ul class="pkg-list">
+                <li>Compressed air purge &amp; crevice steam</li>
+                <li>Gentle pH-balanced leather deep clean</li>
+                <li>UV-blocking matte leather conditioner</li>
+                <li>Carpet hot-water spot extraction</li>
+                <li>Streak-free interior glass &amp; screens</li>
+              </ul>
+            </div>
+            <button class="btn btn-outline select-pkg" type="button" data-package="Full Interior & Leather">Select Interior Studio</button>
+          </article>
+
+          <article class="pkg-card featured">
+            <div>
+              <div class="pkg-meta">
+                <span>TIER 03</span>
+                <span class="pkg-badge">Most Booked</span>
+              </div>
+              <h3>5-Year Ceramic Shield</h3>
+              <div class="pkg-price">$1,650 <small>from · sedan sample</small></div>
+              <p class="pkg-desc">Our flagship correction and coating package for owners keeping a vehicle long-term or taking straight-from-dealer delivery.</p>
+              <ul class="pkg-list">
+                <li>Digital paint gauge mapping on all panels</li>
+                <li>Two-stage swirl &amp; defect correction (85%+)</li>
+                <li>2-layer 9H ceramic coating on paintwork</li>
+                <li>Hydrophobic windshield &amp; wheel coating</li>
+                <li>Indoor cure + 6-month checkup wash</li>
+              </ul>
+            </div>
+            <button class="btn btn-primary select-pkg" type="button" data-package="5-Year Ceramic Shield">Select Ceramic Shield</button>
+          </article>
+        </div>
+
+        <div class="table-wrap reveal" aria-label="Sample package pricing by vehicle class">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>Package Tier</th>
+                <th>Coupe / Sedan</th>
+                <th>Midsize SUV</th>
+                <th>Full SUV / Truck</th>
+                <th>Bay Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01 · Exterior Reset</td>
+                <td class="num">$420</td>
+                <td class="num">$490</td>
+                <td class="num">$560</td>
+                <td class="num">6–7 hrs</td>
+              </tr>
+              <tr>
+                <td>02 · Full Interior &amp; Leather</td>
+                <td class="num">$540</td>
+                <td class="num">$620</td>
+                <td class="num">$710</td>
+                <td class="num">6–8 hrs</td>
+              </tr>
+              <tr>
+                <td>03 · 5-Year Ceramic Shield</td>
+                <td class="num">$1,650</td>
+                <td class="num">$1,890</td>
+                <td class="num">$2,150</td>
+                <td class="num">2–3 days</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">All rates above are sample concept demo figures. Final quotes confirm paint condition and pet hair / heavy staining notes.</p>
+      </div>
+    </section>
+
+    <section class="section spotlight" id="interior">
+      <div class="container spotlight-grid">
+        <div class="spotlight-media reveal">
+          <img src="../../assets/img/detailing-interior.jpg" alt="Close-up of clean perforated cognac leather steering wheel and precision console dials after detailing" width="1152" height="864">
+        </div>
+
+        <div class="spotlight-copy reveal">
+          <span class="eyebrow">Studio Process</span>
+          <h2>Measured prep before a single drop of coating hits paint.</h2>
+          <p>Rushed coatings trap swirls underneath for years. Every vehicle moves through a four-step bay sequence under dual-Kelvin inspection lighting so correction is uniform across every panel edge and stitch.</p>
+
+          <div class="process-list">
+            <div class="process-step">
+              <span class="step-num">01</span>
+              <div class="step-title">
+                <strong>Inspection &amp; Gauge Read</strong>
+                <span>Clear-coat thickness logged per panel; defects reviewed with you under CRI 96 light.</span>
+              </div>
+              <span class="step-time">30 MIN</span>
+            </div>
+            <div class="process-step">
+              <span class="step-num">02</span>
+              <div class="step-title">
+                <strong>Chemical Decontamination</strong>
+                <span>Embedded rail dust, tar, and dealership fillers stripped cleanly from pores.</span>
+              </div>
+              <span class="step-time">2 HRS</span>
+            </div>
+            <div class="process-step">
+              <span class="step-num">03</span>
+              <div class="step-title">
+                <strong>Machine Correction &amp; Finish</strong>
+                <span>Targeted compounding and jeweling polish to restore sharp reflection clarity.</span>
+              </div>
+              <span class="step-time">4–10 HRS</span>
+            </div>
+            <div class="process-step">
+              <span class="step-num">04</span>
+              <div class="step-title">
+                <strong>Climate Cure &amp; Handover</strong>
+                <span>Coating cures indoors away from moisture, followed by a daylight walkaround.</span>
+              </div>
+              <span class="step-time">12–18 HRS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quote">
+      <div class="container quote-grid">
+        <div class="reveal">
+          <span class="eyebrow">Instant Quote Estimator</span>
+          <h2 style="font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.06; margin: 12px 0 16px;">Lock your bay estimate in under 30 seconds.</h2>
+          <p style="color: var(--muted); max-width: 44ch;">Choose your vehicle class and package to see an instant sample range, then send your drop-off request for bay confirmation.</p>
+
+          <div class="estimate-panel" aria-live="polite">
+            <div class="estimate-label">Live Sample Estimate</div>
+            <div class="estimate-value" id="estPrice">$1,890</div>
+            <div class="estimate-meta" id="estMeta">Midsize SUV · 5-Year Ceramic Shield · 2–3 Days</div>
+            <p class="estimate-disclaimer">Concept demo pricing calculator. Real client sites connect this form directly to SMS, email, or Calendly.</p>
+          </div>
+        </div>
+
+        <div class="quote-card reveal">
+          <h3>Request a studio slot</h3>
+          <p class="quote-sub">Interactive demo form — confirmation shows inline immediately.</p>
+
+          <form id="detailForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="a-name">Full name</label>
+                <input id="a-name" name="name" type="text" placeholder="Marcus Grant" required>
+              </div>
+              <div class="field">
+                <label for="a-contact">Phone or email</label>
+                <input id="a-contact" name="contact" type="text" placeholder="(512) 555-0194" required>
+              </div>
+              <div class="field">
+                <label for="a-vehicle">Vehicle type</label>
+                <select id="a-vehicle" name="vehicle">
+                  <option value="Coupe / Sedan">Coupe / Sedan</option>
+                  <option value="Midsize SUV" selected>Midsize SUV</option>
+                  <option value="Full SUV / Truck">Full SUV / Truck</option>
+                  <option value="Exotic / Collector">Exotic / Collector (custom)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="a-package">Service package</label>
+                <select id="a-package" name="package">
+                  <option value="Exterior Reset">01 · Exterior Reset</option>
+                  <option value="Full Interior & Leather">02 · Full Interior &amp; Leather</option>
+                  <option value="5-Year Ceramic Shield" selected>03 · 5-Year Ceramic Shield</option>
+                </select>
+              </div>
+              <div class="field field-full">
+                <label for="a-car">Year, make, model &amp; condition notes</label>
+                <textarea id="a-car" name="car" placeholder="e.g., 2024 Range Rover Sport, Carpathian Grey — minor wash swirls on hood, clean interior."></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Request instant quote</button>
+              <span class="form-hint">Unit 14, Industrial Pkwy (Sample)</span>
+            </div>
+
+            <div class="form-status" id="detailStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-name">APEX <span>DETAIL</span></span>
+          </div>
+          <p>High-ticket paint correction, ceramic coating, and leather restoration studio. Sample site architecture built for local auto detailers.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#packages">Packages</a>
+          <a href="#interior">Process</a>
+          <a href="#quote">Instant Quote</a>
+          <a href="../../index.html">Back to Portfolio</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span><strong>Concept Demo:</strong> Fictional brand, sample rates, and mock booking workflow ready to customize with your studio details.</span>
+        <span>Built by <a href="../../index.html#contact">Accrah Digital LLC</a> · $99 in 48h</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <strong id="toastTitle">Quote logged (Demo)</strong>
+    <span id="toastBody"></span>
+  </div>
+
+  <script>
+    (function () {
+      document.documentElement.classList.add('js-ready');
+
+      var menuToggle = document.getElementById('menuToggle');
+      var mobileMenu = document.getElementById('mobileMenu');
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', function () {
+          var open = mobileMenu.classList.toggle('open');
+          menuToggle.setAttribute('aria-expanded', String(open));
+        });
+        mobileMenu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      var pricing = {
+        'Exterior Reset': {
+          'Coupe / Sedan': ['$420', '6–7 hrs'],
+          'Midsize SUV': ['$490', '7–8 hrs'],
+          'Full SUV / Truck': ['$560', '8 hrs'],
+          'Exotic / Collector': ['From $640', '1–2 days']
+        },
+        'Full Interior & Leather': {
+          'Coupe / Sedan': ['$540', '6–7 hrs'],
+          'Midsize SUV': ['$620', '7–8 hrs'],
+          'Full SUV / Truck': ['$710', '8 hrs'],
+          'Exotic / Collector': ['From $790', '1–2 days']
+        },
+        '5-Year Ceramic Shield': {
+          'Coupe / Sedan': ['$1,650', '2 days'],
+          'Midsize SUV': ['$1,890', '2–3 days'],
+          'Full SUV / Truck': ['$2,150', '3 days'],
+          'Exotic / Collector': ['From $2,600', '3–4 days']
+        }
+      };
+
+      var vSel = document.getElementById('a-vehicle');
+      var pSel = document.getElementById('a-package');
+      var estPrice = document.getElementById('estPrice');
+      var estMeta = document.getElementById('estMeta');
+
+      function updateEstimate() {
+        var v = vSel.value;
+        var p = pSel.value;
+        var row = pricing[p][v];
+        estPrice.textContent = row[0];
+        estMeta.textContent = v + ' · ' + p + ' · ' + row[1];
+      }
+
+      if (vSel && pSel) {
+        vSel.addEventListener('change', updateEstimate);
+        pSel.addEventListener('change', updateEstimate);
+        updateEstimate();
+      }
+
+      document.querySelectorAll('.select-pkg').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var pkg = btn.getAttribute('data-package');
+          if (pSel) {
+            pSel.value = pkg;
+            updateEstimate();
+          }
+          var target = document.getElementById('quote');
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      var toast = document.getElementById('toast');
+      var toastTitle = document.getElementById('toastTitle');
+      var toastBody = document.getElementById('toastBody');
+      var timer;
+
+      function showToast(title, body) {
+        toastTitle.textContent = title;
+        toastBody.textContent = body;
+        toast.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.classList.remove('show'); }, 4800);
+      }
+
+      var form = document.getElementById('detailForm');
+      var status = document.getElementById('detailStatus');
+      if (form && status) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = form.name.value.trim();
+          var contact = form.contact.value.trim();
+          var vehicle = form.vehicle.value;
+          var pkg = form.package.value;
+          var est = pricing[pkg][vehicle][0];
+
+          if (!name || !contact) {
+            status.textContent = 'Enter your name and phone or email to generate your demo quote confirmation.';
+            status.classList.add('show');
+            showToast('Missing contact info', 'Add your name and phone/email to submit.');
+            return;
+          }
+
+          status.textContent = 'Estimate locked for ' + name + ': ' + pkg + ' (' + vehicle + ') — sample range ' + est + '. Demo only; no message was sent.';
+          status.classList.add('show');
+          showToast('Quote preview sent', pkg + ' · ' + vehicle + ' (' + est + ')');
+          form.reset();
+          vSel.value = vehicle;
+          pSel.value = pkg;
+          updateEstimate();
+        });
+      }
+
+      var reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach(function (el) { obs.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('in-view'); });
+      }
+    })();
+  </script>
+</body>
+</html>

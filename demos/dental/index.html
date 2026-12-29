@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linden Dental Studio — Calm Boutique Dentistry (Concept Demo)</title>
+  <meta name="description" content="Linden Dental Studio is a modern, calm boutique dental clinic offering same-week visits, upfront pricing, cleanings, whitening, clear aligners, and emergency care. Concept demo by Accrah Digital LLC.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #F6F3ED;
+      --paper: #FAF8F4;
+      --linen: #ECE7DC;
+      --olive: #1F2D27;
+      --olive-deep: #16211C;
+      --sage: #5A7668;
+      --sage-dark: #435B4F;
+      --muted: #525E58;
+      --line: rgba(31, 45, 39, 0.14);
+      --line-strong: rgba(31, 45, 39, 0.28);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius: 4px;
+      --max: 1180px;
+      --shadow-soft: 0 24px 60px rgba(31, 45, 39, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 116px;
+      background: var(--ivory);
+      color: var(--olive);
+    }
+
+    body {
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--olive);
+      background: var(--ivory);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--sage-dark);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(100% - 2.5rem, var(--max));
+      margin-inline: auto;
+    }
+
+    /* Sticky chrome: return ribbon + clinic nav */
+    .sticky-shell {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+
+    .demo-ribbon {
+      background: var(--olive-deep);
+      color: rgba(246, 243, 237, 0.92);
+      border-bottom: 1px solid rgba(246, 243, 237, 0.12);
+      font-size: 12px;
+      line-height: 1.2;
+    }
+
+    .demo-ribbon-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 38px;
+      padding: 6px 0;
+    }
+
+    .ribbon-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .ribbon-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      color: var(--ivory);
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+
+    .ribbon-back:hover {
+      opacity: 0.78;
+    }
+
+    .ribbon-tag {
+      color: rgba(246, 243, 237, 0.58);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-left: 1px solid rgba(246, 243, 237, 0.2);
+      padding-left: 12px;
+      white-space: nowrap;
+    }
+
+    .ribbon-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(90, 118, 104, 0.28);
+      border: 1px solid rgba(246, 243, 237, 0.22);
+      color: var(--ivory);
+      font-size: 11.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ribbon-cta:hover {
+      background: var(--sage);
+      border-color: var(--sage);
+    }
+
+    .site-header {
+      background: rgba(246, 243, 237, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      color: var(--olive);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13.5px;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--olive);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav-phone {
+      font-size: 13px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--olive);
+      color: var(--ivory);
+    }
+
+    .btn-primary:hover {
+      background: var(--sage-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--olive);
+      border-color: var(--line-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--olive);
+      background: rgba(31, 45, 39, 0.04);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 13px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .menu-toggle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .mobile-menu {
+      display: none;
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+      padding: 16px 0 22px;
+    }
+
+    .mobile-menu.open {
+      display: block;
+    }
+
+    .mobile-menu ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 6px 0;
+      font-size: 15px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Typography helpers */
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sage-dark);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--olive);
+    }
+
+    /* Hero */
+    .hero {
+      padding: clamp(44px, 6vw, 76px) 0 clamp(44px, 5vw, 68px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+      gap: clamp(32px, 5vw, 64px);
+      align-items: center;
+    }
+
+    .hero-copy {
+      max-width: 520px;
+    }
+
+    .hero-copy .eyebrow {
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.65rem, 5vw, 4.35rem);
+      line-height: 1.02;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--sage-dark);
+      font-weight: 400;
+    }
+
+    .hero-lead {
+      font-size: 16.5px;
+      line-height: 1.7;
+      color: var(--muted);
+      margin-bottom: 30px;
+      max-width: 46ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .hero-meta {
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hero-meta strong {
+      color: var(--olive);
+      font-weight: 500;
+    }
+
+    .hero-media {
+      position: relative;
+    }
+
+    .hero-frame {
+      overflow: hidden;
+      border-radius: 160px 160px 6px 6px;
+      border: 1px solid var(--line);
+      background: var(--linen);
+      box-shadow: var(--shadow-soft);
+      aspect-ratio: 4 / 3;
+    }
+
+    .hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+
+    .hero-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hero-caption span:last-child {
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 10.5px;
+    }
+
+    /* Trust strip */
+    .trust-strip {
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .trust-item {
+      padding: 26px 24px;
+      border-right: 1px solid var(--line);
+    }
+
+    .trust-item:first-child {
+      padding-left: 0;
+    }
+
+    .trust-item:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .trust-value {
+      font-family: var(--serif);
+      font-size: 31px;
+      line-height: 1.05;
+      color: var(--olive);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 6px;
+    }
+
+    .trust-label {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .trust-note {
+      display: block;
+      font-size: 11px;
+      color: var(--sage-dark);
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    .section {
+      padding: clamp(64px, 8vw, 104px) 0;
+    }
+
+    .section-lined {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+      gap: 24px 48px;
+      align-items: end;
+      margin-bottom: clamp(36px, 5vw, 56px);
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.1rem, 3.8vw, 3.25rem);
+      line-height: 1.08;
+      margin-top: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    /* Treatments */
+    .treatments-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .treatment-card {
+      padding: clamp(26px, 3.5vw, 38px);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--ivory);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      transition: background 0.25s ease;
+    }
+
+    .treatment-card:hover {
+      background: var(--paper);
+    }
+
+    .treatment-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .treatment-index {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--sage-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .treatment-price {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--olive);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .treatment-card h3 {
+      font-size: clamp(1.65rem, 2.5vw, 2.05rem);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .treatment-card p {
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .treatment-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .treatment-time {
+      color: var(--muted);
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      color: var(--olive);
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 2px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .text-link:hover {
+      color: var(--sage-dark);
+      border-color: var(--sage-dark);
+    }
+
+    /* Calm clinic feature */
+    .clinic-section {
+      background: var(--linen);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .clinic-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(32px, 5vw, 68px);
+      align-items: center;
+    }
+
+    .clinic-photo-wrap {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--paper);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .clinic-photo-wrap img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .clinic-copy .eyebrow {
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .clinic-copy h2 {
+      font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+
+    .clinic-copy > p {
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .clinic-list {
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .clinic-list li {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 16px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .clinic-list strong {
+      font-weight: 500;
+      color: var(--olive);
+    }
+
+    .clinic-list span {
+      color: var(--muted);
+    }
+
+    /* Patient quotes */
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .quote-card {
+      padding: clamp(28px, 4vw, 42px);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .quote-stars {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: var(--sage-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quote-sample-label {
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .quote-card blockquote {
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+      line-height: 1.38;
+      color: var(--olive);
+      font-style: italic;
+    }
+
+    .quote-author {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .quote-author strong {
+      display: block;
+      font-weight: 500;
+      color: var(--olive);
+    }
+
+    .quote-author span {
+      color: var(--muted);
+    }
+
+    /* Appointment form */
+    .booking-section {
+      background: var(--olive);
+      color: var(--ivory);
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(36px, 6vw, 72px);
+      align-items: start;
+    }
+
+    .booking-copy .eyebrow {
+      color: #B4C8BD;
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .booking-copy h2 {
+      color: var(--ivory);
+      font-size: clamp(2.1rem, 3.6vw, 3.2rem);
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+
+    .booking-copy > p {
+      color: rgba(246, 243, 237, 0.78);
+      line-height: 1.7;
+      margin-bottom: 30px;
+      max-width: 44ch;
+    }
+
+    .studio-details {
+      border-top: 1px solid rgba(246, 243, 237, 0.16);
+      display: grid;
+      gap: 0;
+    }
+
+    .detail-row {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(246, 243, 237, 0.14);
+      font-size: 13.5px;
+    }
+
+    .detail-row dt {
+      color: rgba(246, 243, 237, 0.6);
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      padding-top: 2px;
+    }
+
+    .detail-row dd {
+      color: var(--ivory);
+    }
+
+    .booking-card {
+      background: var(--paper);
+      color: var(--olive);
+      padding: clamp(28px, 4vw, 42px);
+      border-radius: 6px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.22);
+    }
+
+    .booking-card h3 {
+      font-size: 1.85rem;
+      margin-bottom: 6px;
+    }
+
+    .booking-card .form-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--olive);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line-strong);
+      background: #FFFFFF;
+      font-size: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--sage-dark);
+      box-shadow: 0 0 0 3px rgba(90, 118, 104, 0.16);
+    }
+
+    .form-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .form-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .form-status {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(67, 91, 79, 0.35);
+      background: rgba(90, 118, 104, 0.12);
+      color: var(--olive);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .form-status.show {
+      display: block;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--olive-deep);
+      color: rgba(246, 243, 237, 0.78);
+      border-top: 1px solid rgba(246, 243, 237, 0.12);
+      padding: 44px 0 34px;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: start;
+      justify-content: space-between;
+      gap: 32px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(246, 243, 237, 0.12);
+    }
+
+    .footer-brand .brand-name {
+      color: var(--ivory);
+    }
+
+    .footer-brand p {
+      margin-top: 10px;
+      font-size: 13.5px;
+      max-width: 34ch;
+      color: rgba(246, 243, 237, 0.65);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 13.5px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ivory);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding-top: 22px;
+      font-size: 12.5px;
+      color: rgba(246, 243, 237, 0.58);
+    }
+
+    .footer-bottom a {
+      color: #C7D7CE;
+      border-bottom: 1px solid rgba(199, 215, 206, 0.4);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 120;
+      max-width: 360px;
+      padding: 14px 18px;
+      border-radius: 6px;
+      background: var(--olive-deep);
+      color: var(--ivory);
+      border: 1px solid rgba(246, 243, 237, 0.18);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+      font-size: 13.5px;
+      line-height: 1.45;
+      transform: translateY(120%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .toast strong {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 2px;
+      color: #DCE8E1;
+    }
+
+    /* Reveal */
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .js-ready .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    .js-ready .reveal.in-view {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js-ready .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .nav-links, .nav-phone { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .hero-grid,
+      .clinic-grid,
+      .booking-grid,
+      .section-head {
+        grid-template-columns: 1fr;
+      }
+      .hero-frame {
+        border-radius: 120px 120px 6px 6px;
+      }
+      .trust-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .trust-item {
+        padding: 20px 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      .trust-item:nth-child(odd) {
+        padding-left: 0;
+      }
+      .trust-item:nth-child(even) {
+        border-right: none;
+        padding-right: 0;
+      }
+      .trust-item:nth-last-child(-n+2) {
+        border-bottom: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container { width: min(100% - 1.5rem, var(--max)); }
+      .ribbon-tag { display: none; }
+      .ribbon-cta { padding: 5px 10px; font-size: 11px; }
+      .nav-actions .btn-primary { display: none; }
+      .treatments-grid,
+      .quotes-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .clinic-list li,
+      .detail-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .hero-actions .btn { width: 100%; }
+      .toast { left: 16px; right: 16px; bottom: 16px; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sticky-shell">
+    <div class="demo-ribbon" role="region" aria-label="Portfolio demo navigation">
+      <div class="container demo-ribbon-inner">
+        <div class="ribbon-left">
+          <a class="ribbon-back" href="../../index.html">← Back to Accrah Digital LLC</a>
+          <span class="ribbon-tag">Concept Demo</span>
+        </div>
+        <a class="ribbon-cta" href="../../index.html#contact">Want a page like this? $99 in 48h</a>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a class="brand" href="#top" aria-label="Linden Dental Studio home">
+          <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M5 23V13C5 8.03 9.03 4 14 4C18.97 4 23 8.03 23 13V23" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M14 9V23" stroke="#5A7668" stroke-width="1.5"/>
+            <path d="M14 17C14 13.8 16.5 11.4 19.6 11.4" stroke="#5A7668" stroke-width="1.5"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">Linden</span>
+            <span class="brand-sub">Dental Studio</span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="#treatments">Treatments</a></li>
+            <li><a href="#studio">The Studio</a></li>
+            <li><a href="#notes">Patient Notes</a></li>
+            <li><a href="#book">Location &amp; Hours</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="nav-phone" href="tel:+15035550148">(503) 555-0148</a>
+          <a class="btn btn-primary btn-sm" href="#book">Request Visit</a>
+          <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <div class="container">
+          <ul>
+            <li><a href="#treatments">Treatments</a></li>
+            <li><a href="#studio">The Studio</a></li>
+            <li><a href="#notes">Patient Notes</a></li>
+            <li><a href="#book">Location &amp; Hours</a></li>
+          </ul>
+          <a class="btn btn-primary" style="width:100%;" href="#book">Request an Appointment</a>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Boutique Preventive &amp; Cosmetic Care · Concept Demo</span>
+          <h1>Gentle dentistry in a <em>quieter</em> room.</h1>
+          <p class="hero-lead">Thoughtful, unhurried dental care designed around daylight, clear written estimates, and same-week appointments—without the fluorescent waiting room rush.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#book">Request an appointment</a>
+            <a class="btn btn-outline" href="#treatments">View treatments &amp; pricing</a>
+          </div>
+          <div class="hero-meta">
+            <span><strong>Same-week visits</strong> for new patients</span>
+            <span><strong>Most PPO plans</strong> verified upfront</span>
+          </div>
+        </div>
+
+        <figure class="hero-media">
+          <div class="hero-frame">
+            <img src="../../assets/img/dental-hero.jpg" alt="Sunlit reception area at Linden Dental Studio with curved travertine desk, warm oak cabinetry, fluted glass arch, and olive tree" width="1344" height="756">
+          </div>
+          <figcaption class="hero-caption">
+            <span>Arrival lounge · 418 Alder Street, Suite 2B (Sample Address)</span>
+            <span>Quiet Hours Daily</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Studio highlights">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-value">4.9★</div>
+          <div class="trust-label">
+            Sample rating across 240+ visits
+            <span class="trust-note">Concept Demo Metric</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-value">Same-week</div>
+          <div class="trust-label">Reserved morning &amp; late-day slots for new patients</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-value">Transparent</div>
+          <div class="trust-label">Written fees and insurance breakdown before any work</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-value">60 min</div>
+          <div class="trust-label">Standard hygiene appointment with zero double-booking</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-lined" id="treatments">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Core Treatments</span>
+            <h2>Everything essential, clearly priced before you sit down.</h2>
+          </div>
+          <p>Sample self-pay starting fees are shown below for this concept layout. Insured patients receive an itemized benefits check before their visit.</p>
+        </div>
+
+        <div class="treatments-grid reveal">
+          <article class="treatment-card">
+            <div>
+              <div class="treatment-top">
+                <span class="treatment-index">01 / PREVENTIVE</span>
+                <span class="treatment-price">From $145 sample</span>
+              </div>
+              <h3>Exams &amp; Cleanings</h3>
+              <p>Low-dose digital X-rays, gentle ultrasonic polishing, gum health charting, and an unhurried doctor review—no surprise add-ons or rushed sales pitch.</p>
+            </div>
+            <div class="treatment-foot">
+              <span class="treatment-time">60 minutes · New &amp; returning</span>
+              <a class="text-link" href="#book" data-service="Exams & Cleanings">Book cleaning →</a>
+            </div>
+          </article>
+
+          <article class="treatment-card">
+            <div>
+              <div class="treatment-top">
+                <span class="treatment-index">02 / BRIGHTENING</span>
+                <span class="treatment-price">From $390 sample</span>
+              </div>
+              <h3>Whitening</h3>
+              <p>Sensitivity-safe in-office enamel brightening paired with custom take-home touch-up trays, calibrated to lift coffee and tea staining naturally.</p>
+            </div>
+            <div class="treatment-foot">
+              <span class="treatment-time">75 minutes · Single visit</span>
+              <a class="text-link" href="#book" data-service="Whitening">Reserve whitening →</a>
+            </div>
+          </article>
+
+          <article class="treatment-card">
+            <div>
+              <div class="treatment-top">
+                <span class="treatment-index">03 / ORTHODONTICS</span>
+                <span class="treatment-price">From $2,850 sample</span>
+              </div>
+              <h3>Clear Aligners</h3>
+              <p>Discreet digital-scan aligner plans mapped in-house with monthly progress checks, transparent total fee, and retainers included upon completion.</p>
+            </div>
+            <div class="treatment-foot">
+              <span class="treatment-time">6–14 months typical</span>
+              <a class="text-link" href="#book" data-service="Clear Aligners">Schedule scan →</a>
+            </div>
+          </article>
+
+          <article class="treatment-card">
+            <div>
+              <div class="treatment-top">
+                <span class="treatment-index">04 / URGENT</span>
+                <span class="treatment-price">$95 triage exam sample</span>
+              </div>
+              <h3>Emergency Care</h3>
+              <p>Daily held openings for cracked teeth, sudden sensitivity, lost fillings, or swelling—focused first on calming discomfort and explaining clear next steps.</p>
+            </div>
+            <div class="treatment-foot">
+              <span class="treatment-time">Same-day hold · 45 min</span>
+              <a class="text-link" href="#book" data-service="Emergency Care">Request urgent slot →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section clinic-section" id="studio">
+      <div class="container clinic-grid">
+        <div class="clinic-photo-wrap reveal">
+          <img src="../../assets/img/dental-room.jpg" alt="Calm dental treatment suite at Linden Dental Studio with muted sage leather chair, warm plaster walls, ceramic vase, and folded linen towels" width="1152" height="864">
+        </div>
+
+        <div class="clinic-copy reveal">
+          <span class="eyebrow">The Calm Clinic</span>
+          <h2>Designed to lower the room tone before care begins.</h2>
+          <p>Most people do not dread the dentistry—they dread the sensory overload. Our suites borrow from quiet hospitality: soft lime plaster, natural light, warm linen, and a dentist who explains every step at your pace.</p>
+
+          <ul class="clinic-list">
+            <li>
+              <strong>Private Suites</strong>
+              <span>Closed fluted doors and acoustic panels for calm, unhurried conversations.</span>
+            </li>
+            <li>
+              <strong>Comfort Menu</strong>
+              <span>Heated neck wrap, noise-canceling headphones, tinted eyewear, or total quiet.</span>
+            </li>
+            <li>
+              <strong>Zero Rush</strong>
+              <span>One patient per clinician block so questions never feel squeezed in.</span>
+            </li>
+            <li>
+              <strong>Plain Language</strong>
+              <span>High-res chairside photos so you see what we see before deciding.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-lined" id="notes">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Patient Notes · Sample Testimonials</span>
+            <h2>Kind words from people who used to put off the dentist.</h2>
+          </div>
+          <p>Illustrative quotes demonstrating how real Google reviews sit cleanly inside this layout once customized for your clinic.</p>
+        </div>
+
+        <div class="quotes-grid reveal">
+          <article class="quote-card">
+            <div class="quote-stars">
+              <span aria-label="5 out of 5 stars">★★★★★</span>
+              <span class="quote-sample-label">Sample Quote</span>
+            </div>
+            <blockquote>“I avoided cleanings for four years because the old clinic felt like a factory. Linden felt like stepping into a calm living room—and Dr. Patel walked me through every photo without pressure.”</blockquote>
+            <div class="quote-author">
+              <strong>Hannah R.</strong>
+              <span>Preventive care &amp; whitening · Sample Patient</span>
+            </div>
+          </article>
+
+          <article class="quote-card">
+            <div class="quote-stars">
+              <span aria-label="5 out of 5 stars">★★★★★</span>
+              <span class="quote-sample-label">Sample Quote</span>
+            </div>
+            <blockquote>“When I chipped a molar on a Wednesday morning, they saw me that afternoon, printed the exact insurance cost beforehand, and got me out before my 4 PM call. Genuinely thoughtful practice.”</blockquote>
+            <div class="quote-author">
+              <strong>David O.</strong>
+              <span>Emergency visit &amp; crown · Sample Patient</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section booking-section" id="book">
+      <div class="container booking-grid">
+        <div class="booking-copy reveal">
+          <span class="eyebrow">Book a Visit</span>
+          <h2>Reserve a calm first appointment this week.</h2>
+          <p>Send your preferred day and treatment below. In a live clinic build, this form routes straight to your front desk inbox or booking calendar.</p>
+
+          <dl class="studio-details">
+            <div class="detail-row">
+              <dt>Address</dt>
+              <dd>418 Alder Street, Suite 2B<br>Portland, OR 97204 (Sample)</dd>
+            </div>
+            <div class="detail-row">
+              <dt>Hours</dt>
+              <dd>Mon–Thu: 8:00 AM – 5:30 PM<br>Fri: 8:00 AM – 2:00 PM</dd>
+            </div>
+            <div class="detail-row">
+              <dt>Phone</dt>
+              <dd><a href="tel:+15035550148">(503) 555-0148</a></dd>
+            </div>
+            <div class="detail-row">
+              <dt>Parking</dt>
+              <dd>Validated garage on 5th Ave &amp; bike rack at entrance</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="booking-card reveal">
+          <h3>Request an appointment</h3>
+          <p class="form-sub">Interactive demo form — no real booking is sent or stored.</p>
+
+          <form id="dentalForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="d-name">Full name</label>
+                <input id="d-name" name="name" type="text" placeholder="Jordan Lee" required>
+              </div>
+              <div class="field">
+                <label for="d-contact">Email or phone</label>
+                <input id="d-contact" name="contact" type="text" placeholder="you@example.com" required>
+              </div>
+              <div class="field">
+                <label for="d-service">Treatment</label>
+                <select id="d-service" name="service">
+                  <option value="Exams & Cleanings">Exams &amp; Cleanings</option>
+                  <option value="Whitening">Whitening</option>
+                  <option value="Clear Aligners">Clear Aligners</option>
+                  <option value="Emergency Care">Emergency Care</option>
+                  <option value="New Patient Consultation">New Patient Consultation</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="d-time">Preferred window</label>
+                <select id="d-time" name="time">
+                  <option value="This week — Morning">This week — Morning</option>
+                  <option value="This week — Afternoon">This week — Afternoon</option>
+                  <option value="Next week — Morning">Next week — Morning</option>
+                  <option value="First urgent opening">First urgent opening</option>
+                </select>
+              </div>
+              <div class="field field-full">
+                <label for="d-notes">Anything we should know? (optional)</label>
+                <textarea id="d-notes" name="notes" placeholder="Dental anxiety, sensitivity, insurance carrier, or questions..."></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Send request</button>
+              <span class="form-hint">Front desk replies within 2 business hours (sample).</span>
+            </div>
+
+            <div class="form-status" id="dentalStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-name">Linden Dental Studio</span>
+          </div>
+          <p>Calm preventive, cosmetic, and urgent dental care designed around daylight and transparent fees.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#treatments">Treatments</a>
+          <a href="#studio">The Studio</a>
+          <a href="#notes">Patient Notes</a>
+          <a href="#book">Book Visit</a>
+          <a href="../../index.html">Back to Portfolio</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span><strong>Concept Demo:</strong> Fictional clinic, sample fees, and illustrative testimonials. Ready to customize with your practice details.</span>
+        <span>Built by <a href="../../index.html#contact">Accrah Digital LLC</a> · $99 in 48h</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <strong id="toastTitle">Request received (Demo)</strong>
+    <span id="toastBody"></span>
+  </div>
+
+  <script>
+    (function () {
+      document.documentElement.classList.add('js-ready');
+
+      var menuToggle = document.getElementById('menuToggle');
+      var mobileMenu = document.getElementById('mobileMenu');
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', function () {
+          var open = mobileMenu.classList.toggle('open');
+          menuToggle.setAttribute('aria-expanded', String(open));
+        });
+        mobileMenu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      var serviceSelect = document.getElementById('d-service');
+      document.querySelectorAll('[data-service]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (serviceSelect) {
+            serviceSelect.value = link.getAttribute('data-service');
+          }
+        });
+      });
+
+      var toast = document.getElementById('toast');
+      var toastTitle = document.getElementById('toastTitle');
+      var toastBody = document.getElementById('toastBody');
+      var toastTimer;
+
+      function showToast(title, body) {
+        toastTitle.textContent = title;
+        toastBody.textContent = body;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 4800);
+      }
+
+      var form = document.getElementById('dentalForm');
+      var status = document.getElementById('dentalStatus');
+      if (form && status) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = form.name.value.trim();
+          var contact = form.contact.value.trim();
+          var service = form.service.value;
+          var time = form.time.value;
+
+          if (!name || !contact) {
+            status.textContent = 'Please add your name and an email or phone number so we can preview your confirmation.';
+            status.classList.add('show');
+            showToast('Missing details', 'Enter your name and contact info to submit.');
+            return;
+          }
+
+          var msg = 'Thanks, ' + name + '. Your demo request for ' + service + ' (' + time + ') is confirmed. In a live site, we send this straight to your front desk.';
+          status.textContent = msg;
+          status.classList.add('show');
+          showToast('Appointment request preview sent', service + ' · ' + time + ' (Concept Demo)');
+          form.reset();
+        });
+      }
+
+      var reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach(function (el) { obs.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('in-view'); });
+      }
+    })();
+  </script>
+</body>
+</html>
