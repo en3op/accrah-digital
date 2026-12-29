@@ -56,7 +56,7 @@
     if (selected.length === 1 && hasSite) {
       scopePkg.textContent = "$99 Landing Page";
       scopePrice.textContent = "$99 flat";
-      scopeDetail.textContent = "Focused 1-page conversion site built in 48 hours and deployed free on Netlify.";
+      scopeDetail.textContent = "Focused 1-page conversion site built in 48 hours and deployed free on Vercel.";
       scopeCta.setAttribute("data-select-package", "$99 Landing Page (48h)");
     } else if (hasWorkflow && (selected.length >= 3 || (hasBot && hasWorkflow))) {
       scopePkg.textContent = "Custom AI Automation Suite";
@@ -120,20 +120,15 @@
     });
   }
 
-  // Netlify-ready contact form with pre-filled email fallback
+  // Contact form with pre-filled email fallback (Vercel static hosting)
   const form = document.getElementById("project-form");
   const statusBox = document.getElementById("form-status");
   if (form && statusBox) {
-    form.addEventListener("submit", async (e) => {
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
-      const submitBtn = form.querySelector('button[type="submit"]');
-      const origText = submitBtn ? submitBtn.textContent : "";
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Sending…";
-      }
-
       const data = new FormData(form);
+      if (String(data.get("bot-field") || "").trim()) return;
+
       const name = String(data.get("name") || "").trim();
       const email = String(data.get("email") || "").trim();
       const business = String(data.get("business") || "").trim();
@@ -146,27 +141,9 @@
       );
       const mailto = `mailto:accrahdigital@gmail.com?subject=${subject}&body=${body}`;
 
-      try {
-        const res = await fetch("/", {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: new URLSearchParams(data).toString(),
-        });
-        if (!res.ok) throw new Error("Form backend unavailable");
-        statusBox.innerHTML =
-          `<strong>Inquiry received!</strong> Thanks${name ? ", " + escapeHtml(name) : ""}. We'll reply to <strong>${escapeHtml(email)}</strong> shortly to get your project moving.`;
-        statusBox.classList.add("show");
-        form.reset();
-      } catch {
-        statusBox.innerHTML =
-          `<strong>Ready to send!</strong> Click below to open your pre-filled brief addressed to <strong>accrahdigital@gmail.com</strong> (once live on Netlify, this form submits directly in-page):<br><br><a class="underline-link" href="${mailto}">Open pre-filled email →</a>`;
-        statusBox.classList.add("show");
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = origText;
-        }
-      }
+      statusBox.innerHTML =
+        `<strong>Ready to send!</strong> Click below to open your pre-filled brief addressed to <strong>accrahdigital@gmail.com</strong>:<br><br><a class="underline-link" href="${mailto}">Open pre-filled email →</a>`;
+      statusBox.classList.add("show");
     });
   }
 
@@ -190,7 +167,7 @@
   function getBotReply(raw) {
     const q = raw.toLowerCase();
     if (q.includes("99") || q.includes("landing") || q.includes("included")) {
-      return "The $99 Landing Page is delivered in 48 hours and includes: custom mobile-first design, copy polish, working lead/booking form, basic SEO tags, 1 round of edits, and free Netlify deployment setup.";
+      return "The $99 Landing Page is delivered in 48 hours and includes: custom mobile-first design, copy polish, working lead/booking form, basic SEO tags, 1 round of edits, and free Vercel deployment setup.";
     }
     if (q.includes("chatbot") || q.includes("bot") || q.includes("ai website")) {
       return "AI-Integrated Websites start from $299 (far less than agency retainers). We train a 24/7 assistant on your services, pricing, and FAQs so it answers customers, qualifies leads, and books calls automatically.";
