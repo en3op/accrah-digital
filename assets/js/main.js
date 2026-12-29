@@ -120,14 +120,49 @@
     });
   }
 
-  // Contact form with pre-filled email fallback (Vercel static hosting)
+  // Copy WhatsApp handle buttons (contact card + floating popover)
+  const waHandle = "@Accrahdigital";
+  async function copyTextWithFeedback(btn, value, successLabel) {
+    if (!btn) return;
+    const orig = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = orig;
+    try {
+      await navigator.clipboard.writeText(value);
+      btn.textContent = successLabel;
+      window.setTimeout(() => (btn.textContent = orig), 1800);
+    } catch {
+      window.prompt("Copy this handle:", value);
+    }
+  }
+
+  const copyWaBtn = document.getElementById("copy-wa-btn");
+  const waCopyBtn = document.getElementById("wa-copy-btn");
+  if (copyWaBtn) {
+    copyWaBtn.addEventListener("click", () =>
+      copyTextWithFeedback(copyWaBtn, waHandle, "Copied @Accrahdigital!")
+    );
+  }
+  if (waCopyBtn) {
+    waCopyBtn.addEventListener("click", () =>
+      copyTextWithFeedback(waCopyBtn, waHandle, "Copied!")
+    );
+  }
+
+  // Contact form wired to FormSubmit AJAX with pre-filled email fallback
   const form = document.getElementById("project-form");
   const statusBox = document.getElementById("form-status");
   if (form && statusBox) {
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const data = new FormData(form);
-      if (String(data.get("bot-field") || "").trim()) return;
+      if (String(data.get("_honey") || "").trim()) return;
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const origText = submitBtn ? submitBtn.textContent : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending…";
+      }
 
       const name = String(data.get("name") || "").trim();
       const email = String(data.get("email") || "").trim();
@@ -135,16 +170,74 @@
       const pkg = String(data.get("package") || "").trim();
       const message = String(data.get("message") || "").trim();
 
-      const subject = encodeURIComponent(`${pkg || "Website / AI Inquiry"} — ${business || name || "New Lead"}`);
+      const rawSubject = `${pkg || "Website / AI Inquiry"} — ${business || name || "New Lead"}`;
+      const subject = encodeURIComponent(rawSubject);
       const body = encodeURIComponent(
         `Name: ${name}\nEmail: ${email}\nBusiness: ${business}\nPackage: ${pkg}\n\nDetails:\n${message}`
       );
       const mailto = `mailto:accrahdigital@gmail.com?subject=${subject}&body=${body}`;
 
-      statusBox.innerHTML =
-        `<strong>Ready to send!</strong> Click below to open your pre-filled brief addressed to <strong>accrahdigital@gmail.com</strong>:<br><br><a class="underline-link" href="${mailto}">Open pre-filled email →</a>`;
-      statusBox.classList.add("show");
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/accrahdigital@gmail.com", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            business: business || "—",
+            package: pkg,
+            message,
+            _subject: rawSubject,
+            _template: "table",
+            _captcha: "false",
+            _replyto: email,
+          }),
+        });
+        const result = await res.json().catch(() => ({}));
+        const isSuccess = res.ok && (result.success === true || result.success === "true");
+        if (!isSuccess) {
+          throw new Error(result.message || "Submission failed");
+        }
+        statusBox.innerHTML =
+          `<strong>Inquiry sent!</strong> Thanks${name ? ", " + escapeHtml(name) : ""}. We'll reply to <strong>${escapeHtml(email)}</strong> the same day — or <a class="underline-link" href="https://cal.com/jeffery-accrah-mys4zy" target="_blank" rel="noopener noreferrer">book a 15-min call now →</a>`;
+        statusBox.classList.add("show");
+        form.reset();
+      } catch (err) {
+        const msg = String((err && err.message) || "").toLowerCase();
+        const note = msg.includes("activat")
+          ? "Our inbox confirmation is pending — click below to send your brief directly via email:"
+          : "Couldn't send automatically right now — your details are saved below. Send directly via email:";
+        statusBox.innerHTML =
+          `<strong>Almost there!</strong> ${note}<br><br><a class="underline-link" href="${mailto}">Open pre-filled email →</a>`;
+        statusBox.classList.add("show");
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origText;
+        }
+      }
     });
+  }
+
+  // WhatsApp Quick-Contact Popover
+  const waFab = document.getElementById("wa-fab");
+  const waPopover = document.getElementById("wa-popover");
+  const waClose = document.getElementById("wa-close");
+
+  function toggleWa(force) {
+    if (!waPopover || !waFab) return;
+    const isOpen = typeof force === "boolean" ? force : !waPopover.classList.contains("open");
+    if (isOpen) toggleChat(false);
+    waPopover.classList.toggle("open", isOpen);
+    waFab.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  if (waFab && waPopover) {
+    waFab.addEventListener("click", () => toggleWa());
+    if (waClose) waClose.addEventListener("click", () => toggleWa(false));
   }
 
   // Live Interactive AI Assistant Widget (proof-of-concept demo of what Accrah builds)
@@ -178,18 +271,22 @@
     if (q.includes("time") || q.includes("48") || q.includes("fast") || q.includes("long")) {
       return "Standalone landing pages ship within 48 hours. AI-integrated websites typically take 3–5 days depending on chatbot and automation integrations.";
     }
-    if (q.includes("book") || q.includes("call") || q.includes("start") || q.includes("contact") || q.includes("email")) {
-      return "Email accrahdigital@gmail.com or scroll down to the inquiry form with your business link and goal. You'll get a personal reply the same day!";
+    if (q.includes("book") || q.includes("call") || q.includes("start") || q.includes("contact") || q.includes("email") || q.includes("whatsapp")) {
+      return "Book a free call at cal.com/jeffery-accrah-mys4zy, submit the inquiry form below, email accrahdigital@gmail.com, or message @Accrahdigital on WhatsApp!";
     }
     if (q.includes("automation") || q.includes("workflow") || q.includes("save") || q.includes("efficient")) {
       return "We automate repetitive tasks like instant lead follow-ups, WhatsApp/web replies, quote intake, appointment reminders, and CRM updates—so small teams save hours every week without hiring extra staff.";
     }
-    return "Great question! Accrah Digital LLC builds $99 landing pages in 48 hours and affordable AI websites with chatbots and workflow automation. Ask me about pricing, chatbots, turnaround, or email accrahdigital@gmail.com to start.";
+    return "Great question! Accrah Digital LLC builds $99 landing pages in 48 hours and affordable AI websites with chatbots and workflow automation. Ask me about pricing, chatbots, turnaround, or book at cal.com/jeffery-accrah-mys4zy.";
   }
 
   function toggleChat(force) {
     if (!panel || !fab) return;
     const isOpen = typeof force === "boolean" ? force : !panel.classList.contains("open");
+    if (isOpen && waPopover && waPopover.classList.contains("open")) {
+      waPopover.classList.remove("open");
+      if (waFab) waFab.setAttribute("aria-expanded", "false");
+    }
     panel.classList.toggle("open", isOpen);
     fab.setAttribute("aria-expanded", String(isOpen));
     if (isOpen && chatInput) {
